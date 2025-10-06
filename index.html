@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>就業・安全意識に関するアンケート調査</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: "Noto Sans JP", sans-serif;
+      }
+      .fade-in {
+        animation: fadeIn 0.5s ease-in-out;
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      /* スクロールバーのスタイル */
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #f1f1f1;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #888;
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #555;
+      }
+    </style>
+  </head>
+  <body
+    class="bg-gray-100 text-gray-800 flex flex-col items-center justify-center min-h-screen p-4"
+  >
+    <div class="w-full max-w-4xl mx-auto">
+      <!-- Progress Bar -->
+      <div class="w-full bg-gray-200 rounded-full h-2.5 mb-6 shadow-inner">
+        <div
+          id="progress-bar"
+          class="bg-blue-600 h-2.5 rounded-full transition-all duration-500 ease-in-out"
+          style="width: 0%"
+        ></div>
+      </div>
+
+      <div
+        id="content-container"
+        class="bg-white rounded-xl shadow-lg p-6 sm:p-8 md:p-12 transition-all duration-300"
+      >
+        <!-- Step 1: 介入文1 -->
+        <div id="step-1" class="step fade-in">
+          <h2
+            class="text-xl md:text-2xl font-bold text-gray-700 mb-4 border-b-2 border-blue-500 pb-2"
+          >
+            はじめに:あなたの日々の的確な実践について
+          </h2>
+          <p class="text-base md:text-lg leading-relaxed mt-6">
+            まず、直近の業務において、ご自身が「安全のために、これは的確にできた」と感じた行動や判断を一つ、具体的に思い浮かべてみてください。
+          </p>
+          <div class="mt-10 text-center">
+            <button
+              onclick="nextStep()"
+              class="bg-blue-600 text-white font-bold py-3 px-8 rounded-lg hover:bg-blue-700 transition-colors duration-300 shadow-md transform hover:scale-105"
+            >
+              （想起できたら）次に進む
+            </button>
+          </div>
+        </div>
+
+        <!-- Step 2: 介入文2 -->
+        <div id="step-2" class="step fade-in hidden">
+          <p class="text-base md:text-lg leading-relaxed text-center">
+            その的確な行動・判断こそが、あなたの<span
+              class="font-bold text-blue-600"
+              >高いスキルと経験の証</span
+            >です。
+          </p>
+          <p class="text-base md:text-lg leading-relaxed mt-6 text-center">
+            日々、そうした価値ある安全行動を確実に実践されていることが、あなた自身と仲間からの信頼、そして職場全体の安全を守っています。
+          </p>
+          <div class="mt-10 text-center">
+            <button
+              onclick="nextStep()"
+              class="bg-blue-600 text-white font-bold py-3 px-8 rounded-lg hover:bg-blue-700 transition-colors duration-300 shadow-md transform hover:scale-105"
+            >
+              （読んだ後）次に進む
+            </button>
+          </div>
+        </div>
+
+        <!-- Step 3: 介入文3 -->
+        <div id="step-3" class="step fade-in hidden">
+          <p class="text-base md:text-lg leading-relaxed text-center">
+            このアンケートでは、その素晴らしい実践をされているご自身のことを、<span
+              class="font-bold text-blue-600"
+              >自信と誇り</span
+            >をもってお答えください。
+          </p>
+          <div class="mt-10 text-center">
+            <button
+              onclick="nextStep()"
+              class="bg-green-600 text-white font-bold py-3 px-8 rounded-lg hover:bg-green-700 transition-colors duration-300 shadow-md transform hover:scale-105"
+            >
+              アンケートを開始する
+            </button>
+          </div>
+        </div>
+
+        <!-- Step 4: アンケート -->
+        <div id="step-4" class="step fade-in hidden">
+          <h2 class="text-2xl font-bold text-gray-700 mb-6 text-center">
+            アンケート
+          </h2>
+          <form id="survey-form">
+            <div class="space-y-8">
+              <!-- アンケート第一部 -->
+              <div>
+                <h3
+                  class="text-xl font-bold text-blue-800 bg-blue-100 p-3 rounded-lg"
+                >
+                  第一部
+                </h3>
+                <div id="questions-part1" class="mt-4 space-y-6"></div>
+              </div>
+
+              <!-- アンケート第二部 -->
+              <div>
+                <h3
+                  class="text-xl font-bold text-blue-800 bg-blue-100 p-3 rounded-lg"
+                >
+                  第二部
+                </h3>
+                <div id="questions-part2" class="mt-4 space-y-6"></div>
+              </div>
+            </div>
+
+            <div class="mt-10 text-center">
+              <button
+                type="submit"
+                class="bg-green-600 text-white font-bold py-3 px-12 rounded-lg hover:bg-green-700 transition-colors duration-300 shadow-lg transform hover:scale-105"
+              >
+                回答を送信する
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Step 5: 完了画面 -->
+        <div id="step-5" class="step fade-in hidden">
+          <div class="text-center py-10">
+            <svg
+              class="w-16 h-16 text-green-500 mx-auto mb-4"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+              ></path>
+            </svg>
+            <h2 class="text-2xl md:text-3xl font-bold text-gray-800 mb-4">
+              ご協力ありがとうございました。
+            </h2>
+            <p class="text-gray-600">アンケートは以上で終了です。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      let currentStep = 1;
+      const totalSteps = 5; // 介入文3ステップ + アンケート + 完了画面
+
+      const questions = [
+        // 第一部
+        { part: 1, text: "私は安全行動を確実に実行できる自信がある" },
+        { part: 1, text: "どんな状況でも、安全に行動できるスキルがあると思う" },
+        { part: 1, text: "安全行動をすれば、事故が減ると実感している" },
+        { part: 1, text: "安全行動はチーム全体にも良い影響があると感じている" },
+        { part: 1, text: "安全を守るのは自分の信念に合っている" },
+        { part: 1, text: "安全作業をしていると気分が良い" },
+        { part: 1, text: "自分の意思で安全を重視している" },
+        { part: 1, text: "安全行動の重要性は自分でも納得している" },
+        { part: 1, text: "安全が品質や納期にも関係すると理解している" },
+        { part: 1, text: "安全を守る意味を自分なりに理解している" },
+        { part: 1, text: "安全を怠ると後悔しそうだから守っている" },
+        { part: 1, text: "注意されないために守っている" },
+        { part: 1, text: "自分の評価を下げたくないから安全に配慮している" },
+        { part: 1, text: "ルールだから安全を守っている" },
+        { part: 1, text: "上司の指示があるからやっている" },
+        { part: 1, text: "罰を避けるために安全確認している" },
+        { part: 1, text: "今後も安全行動を高めていきたいと思っている" },
+        { part: 1, text: "現場の安全性を自分の力でよくしたいという目標がある" },
+        { part: 1, text: "次の作業でも、安全確認を意識して取り組むつもりだ" },
+        {
+          part: 1,
+          text: "少しでも危ないと感じたら、すぐに対応・報告しようと思っている",
+        },
+        { part: 1, text: "普段から安全確認を実践できている" },
+        { part: 1, text: "安全ルール・手順を省略せず実行している" },
+        // 第二部
+        {
+          part: 2,
+          text: "当工場の技術は業界の発展に貢献していると実感している",
+        },
+        {
+          part: 2,
+          text: "製造業という産業に携わることは、社会的に価値のあることだと思う",
+        },
+        {
+          part: 2,
+          text: "自分の仕事は、会社の成長や成果にしっかりと貢献していると感じる",
+        },
+        { part: 2, text: "私の努力は、職場やチームの成功に役立っていると思う" },
+        {
+          part: 2,
+          text: "上司や同僚は、私の働きに対して正当に評価してくれている",
+        },
+        { part: 2, text: "私の存在は、チームにとって必要だと思う" },
+        {
+          part: 2,
+          text: "自分の役割が職場にとってどのような意味を持つかを明確に理解している",
+        },
+        {
+          part: 2,
+          text: "職場の中で自分が何を期待されているのかがはっきりしている",
+        },
+        {
+          part: 2,
+          text: "私は、自分の仕事を高いレベルで遂行できるスキルを持っていると自信を持っている",
+        },
+        {
+          part: 2,
+          text: "日々の仕事の中で、自分の技術力が活かされていると感じている",
+        },
+        {
+          part: 2,
+          text: "この仕事に携わっていることに、強い誇りと意味を感じている",
+        },
+        {
+          part: 2,
+          text: "今の職業は、自分の生き方や価値観に合っていると感じている",
+        },
+        {
+          part: 2,
+          text: "私は，業務上の手続きや基本ルールがなぜ安全につながるか明確に理解して，業務に取り組んでいる",
+        },
+        { part: 2, text: "慣れた作業であっても毎回安全を意識して行動している" },
+        { part: 2, text: "安全に作業することは重要である" },
+        {
+          part: 2,
+          text: "自分の職務を果たすことが，同僚や職場，組織にどのように貢献するかを理解している",
+        },
+        { part: 2, text: "自分の職務を完了させるまで粘り強く取り組んでいる" },
+        {
+          part: 2,
+          text: "自分に与えられた職務を完了することに大きな意義を感じて，職務に従事している",
+        },
+        {
+          part: 2,
+          text: "どうすれば同僚以上に成果（業績や評価）を挙げることができるかを理解している",
+        },
+        {
+          part: 2,
+          text: "同僚よりも優れた成果（業績，評価）を得るまで，決して諦めずに職務に取り組み続けている",
+        },
+        {
+          part: 2,
+          text: "同僚よりも優れた成果（業績，評価）をあげることは，今の私にとって大きな喜びである",
+        },
+        {
+          part: 2,
+          text: "どうすれば同僚や上司とこれまで以上に質の高い協力ができるかについて考えている",
+        },
+        { part: 2, text: "継続して同僚と仲良くしようとしている" },
+        {
+          part: 2,
+          text: "同僚や上司と協力的に関わることができるよう気を配っている",
+        },
+        {
+          part: 2,
+          text: "どうすれば今以上に自分を成長させることができるかを考えている",
+        },
+        {
+          part: 2,
+          text: "仕事でうまくいかないときにも，学ぶ姿勢を持ち続けている",
+        },
+        { part: 2, text: "仕事で新しい知識や技能を身につけることが好きだ" },
+        {
+          part: 2,
+          text: "作業の安全性を高めるために、自分から改善提案をしている",
+        },
+        { part: 2, text: "他の作業者にも安全作業を呼びかけている" },
+        { part: 2, text: "作業マニュアルや安全手順を忠実に守っている" },
+        { part: 2, text: "安全ルールの重要性を日々意識して行動している" },
+        { part: 2, text: "操作ミスをしそうになったことがあった" },
+        { part: 2, text: "手順の抜けや思い違いに気づいたことがあった" },
+        {
+          part: 2,
+          type: "free_text",
+          text: "（自由記述回答）安全に関するモチベーションを高めるために、職場でどのような工夫が必要だと思いますか？",
+        },
+        {
+          part: 2,
+          type: "free_text",
+          text: "（自由記述回答）あなたがやりがいを感じる瞬間はどんな時ですか？",
+        },
+      ];
+
+      function createQuestionElement(question, index) {
+        const qNum = index + 1;
+        const container = document.createElement("div");
+        container.className =
+          "p-4 border border-gray-200 rounded-lg bg-gray-50";
+
+        const questionText = document.createElement("p");
+        questionText.className = "font-semibold text-gray-700 mb-3";
+        questionText.textContent = `${qNum}. ${question.text}`;
+        container.appendChild(questionText);
+
+        if (question.type === "free_text") {
+          const textarea = document.createElement("textarea");
+          textarea.name = `q${qNum}`;
+          textarea.rows = 4;
+          textarea.className =
+            "w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition";
+          textarea.placeholder = "ご自由にお書きください";
+          container.appendChild(textarea);
+        } else {
+          const optionsContainer = document.createElement("div");
+          optionsContainer.className =
+            "flex flex-wrap gap-x-6 gap-y-2 items-center justify-center sm:justify-start";
+          const options = [
+            "全くそう思わない",
+            "そう思わない",
+            "どちらともいえない",
+            "そう思う",
+            "非常にそう思う",
+          ];
+
+          options.forEach((option, i) => {
+            const label = document.createElement("label");
+            label.className =
+              "flex items-center space-x-2 cursor-pointer text-sm text-gray-600";
+
+            const radio = document.createElement("input");
+            radio.type = "radio";
+            radio.name = `q${qNum}`;
+            radio.value = i + 1;
+            radio.required = true;
+            radio.className =
+              "form-radio h-4 w-4 text-blue-600 border-gray-300 focus:ring-blue-500";
+
+            label.appendChild(radio);
+            label.appendChild(document.createTextNode(option));
+            optionsContainer.appendChild(label);
+          });
+          container.appendChild(optionsContainer);
+        }
+        return container;
+      }
+
+      function populateQuestions() {
+        const part1Container = document.getElementById("questions-part1");
+        const part2Container = document.getElementById("questions-part2");
+
+        questions.forEach((q, i) => {
+          const el = createQuestionElement(q, i);
+          if (q.part === 1) {
+            part1Container.appendChild(el);
+          } else {
+            part2Container.appendChild(el);
+          }
+        });
+      }
+
+      function updateProgressBar() {
+        const progress = ((currentStep - 1) / (totalSteps - 1)) * 100;
+        document.getElementById("progress-bar").style.width = `${progress}%`;
+      }
+
+      function showStep(step) {
+        document.querySelectorAll(".step").forEach((el) => {
+          el.classList.add("hidden");
+        });
+        const nextStepElement = document.getElementById(`step-${step}`);
+        if (nextStepElement) {
+          nextStepElement.classList.remove("hidden");
+        }
+      }
+
+      function nextStep() {
+        if (currentStep < totalSteps) {
+          currentStep++;
+          showStep(currentStep);
+          updateProgressBar();
+          window.scrollTo(0, 0);
+        }
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        populateQuestions();
+        updateProgressBar();
+
+        const form = document.getElementById("survey-form");
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+
+          const formData = new FormData(form);
+          const answers = {};
+          for (let [key, value] of formData.entries()) {
+            answers[key] = value;
+          }
+
+          // ここでデータをサーバーに送信するなどの処理を実行できます。
+          // 今回はコンソールに表示します。
+          console.log("アンケート結果:", answers);
+
+          nextStep(); // 完了画面へ
+        });
+      });
+    </script>
+  </body>
+</html>
